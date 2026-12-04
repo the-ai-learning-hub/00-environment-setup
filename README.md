@@ -58,6 +58,14 @@ git config --global user.name "Your Name"
 git config --global user.email "the-email-of-your-github-account@example.com"
 ```
 
+4. **Mac or Linux only: sign Git in to GitHub.** GitHub doesn't accept your password in the terminal, and the Windows sign-in window doesn't exist on Mac/Linux. Install the GitHub CLI from [cli.github.com](https://cli.github.com) (Mac: the installer, or `brew install gh` · Ubuntu: `sudo apt install gh`), then run:
+
+```
+gh auth login
+```
+
+Choose **GitHub.com** → **HTTPS** → **Yes** (authenticate Git) → **Login with a web browser**, and follow the browser. Once per computer.
+
 ✅ **Ready when** these show two version numbers, and your name and email:
 
 ```
@@ -95,14 +103,14 @@ There's also a `.venv` folder on your computer, but it must **not** go to GitHub
 ### The steps
 
 1. **Create the repository.** On github.com: **+ → New repository**, name `my-private-repo`, **Visibility: Private**, **Add README** on, **.gitignore: Python**. Copy the HTTPS address.
-2. **Clone it** into `Documents/python-projects`, the folder you made in class (if you don't have it: `mkdir python-projects` inside `Documents`). Use `git clone <address>`.
+2. **Clone it** into `Documents/python-projects`, the folder you made in class (if you don't have it: `mkdir python-projects` inside `Documents`). Use `git clone <address>`. If your Windows `Documents` lives in OneDrive, the path is `~/OneDrive/Documents/python-projects`: use that wherever this page says `~/Documents`.
 3. **Open it in VS Code** (**File → Open Folder…** → `my-private-repo`) and open its terminal (**Terminal → New Terminal**). **Turn it into a uv project** with `uv init` (don't forget `--no-package`).
 4. **Add the two libraries** `rich` and `cowsay` with `uv add`.
 5. **Delete `main.py`** (right-click it in VS Code's file list → **Delete**) and create the three files from the map (**File → New File…**, type the name exactly), each with a `main()` function:
 
 | File | What it does | Look back at |
 |---|---|---|
-| `1_questions.py` | Asks your name and favourite food, then prints `Ana loves pizza!` | [slide 46](https://the-ai-learning-hub.github.io/00-environment-setup/#46) |
+| `1_questions.py` | Asks your name and favourite food, then prints `Ana loves pizza!` | [slides 46, 55](https://the-ai-learning-hub.github.io/00-environment-setup/#46) |
 | `2_rich_welcome.py` | Asks your name and shows a colourful welcome inside a `rich` Panel | [slides 48–49](https://the-ai-learning-hub.github.io/00-environment-setup/#48) |
 | `3_talking_cow.py` | Asks your name and makes a cow say hello with `cowsay` | [slide 55](https://the-ai-learning-hub.github.io/00-environment-setup/#55) |
 
@@ -121,11 +129,11 @@ There's also a `.venv` folder on your computer, but it must **not** go to GitHub
 ✅ **Done when:**
 
 - On github.com your repository matches the map above (and has no `.venv`).
-- `git log --oneline` shows your two commits: `Add my three first programs` and `Change the cow message`.
+- `git log --oneline` shows your two commits, `Add my three first programs` and `Change the cow message`, on top of GitHub's `Initial commit`.
 - In the **original** folder, the cow says the new message.
 - Opening the address in a private/incognito window shows **404**: only you can see it.
 
-A private repository always needs you signed in: if the **"Connect to GitHub"** window appears, choose **Sign in with your browser**.
+A private repository always needs you signed in. On Windows, if the **"Connect to GitHub"** window appears, choose **Sign in with your browser** ([slide 45](https://the-ai-learning-hub.github.io/00-environment-setup/#45)). On Mac or Linux, do the sign-in from Step 1 (*Git and GitHub*) before you clone.
 
 <details>
 <summary><b>Stuck on the commands?</b> (try it first!)</summary>
