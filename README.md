@@ -12,9 +12,21 @@ This page has two parts: **install the tools**, then **the challenge**.
 
 ## Step 1 · Install the tools
 
+### The terminal (where you type commands) · 📖 [slides 9–13](https://the-ai-learning-hub.github.io/00-environment-setup/#9)
+
 Open a terminal (**never** "Run as administrator"): on Windows, Windows key → `PowerShell`; on macOS, Cmd + Space → `Terminal`; on Linux, Ctrl + Alt + T.
 
-### uv (runs Python for you) · 📖 [slides 12–15](https://the-ai-learning-hub.github.io/00-environment-setup/#12)
+| I want to… | Command |
+|---|---|
+| See which folder I'm in | `pwd` |
+| List the files here | `ls` |
+| Go into a folder / back up one | `cd folder` / `cd ..` |
+| Create a folder | `mkdir folder` |
+| Copy a file into a folder | `cp file folder` |
+
+These work the same in PowerShell, macOS, Linux and Git Bash. In class you used them to create `Documents/python-projects`: every project lives there.
+
+### uv (runs Python for you) · 📖 [slides 15–19](https://the-ai-learning-hub.github.io/00-environment-setup/#15)
 
 **Windows:**
 
@@ -30,12 +42,12 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 Close the terminal, open a new one and check: `uv --version`
 
-### VS Code (where you write code) · 📖 [slides 17–23](https://the-ai-learning-hub.github.io/00-environment-setup/#17)
+### VS Code (where you write code) · 📖 [slides 21–27](https://the-ai-learning-hub.github.io/00-environment-setup/#21)
 
 1. Download from [code.visualstudio.com](https://code.visualstudio.com). Windows: User Installer, tick **Add to PATH**.
 2. Extensions (`Ctrl+Shift+X`) → install **Python** by **Microsoft**.
 
-### Git and GitHub (save your work online) · 📖 [slides 41–43](https://the-ai-learning-hub.github.io/00-environment-setup/#41)
+### Git and GitHub (save your work online) · 📖 [slides 32–34](https://the-ai-learning-hub.github.io/00-environment-setup/#32)
 
 1. Create a free account at [github.com/signup](https://github.com/signup).
 2. Install Git: Windows from [git-scm.com](https://git-scm.com) · macOS `xcode-select --install` · Linux `sudo apt install git`.
@@ -54,13 +66,13 @@ git --version
 git config --global --list
 ```
 
-Something not working? See [slide 15](https://the-ai-learning-hub.github.io/00-environment-setup/#15).
+Something not working? See [slide 18](https://the-ai-learning-hub.github.io/00-environment-setup/#18).
 
 ---
 
 ## Step 2 · The challenge: three programs in your own private repository
 
-📖 You'll use what's on [slides 25–36](https://the-ai-learning-hub.github.io/00-environment-setup/#25) (uv and Python) and [slides 44–51](https://the-ai-learning-hub.github.io/00-environment-setup/#44) (Git).
+📖 It's the same path as the class project in Module 6 ([slides 36–55](https://the-ai-learning-hub.github.io/00-environment-setup/#36)), now on your own.
 
 ### 🎯 The goal
 
@@ -83,16 +95,16 @@ There's also a `.venv` folder on your computer, but it must **not** go to GitHub
 ### The steps
 
 1. **Create the repository.** On github.com: **+ → New repository**, name `my-private-repo`, **Visibility: Private**, **Add README** on, **.gitignore: Python**. Copy the HTTPS address.
-2. **Clone it** into `Documents/python-projects` (create that folder first if you don't have it). Use `git clone <address>`.
+2. **Clone it** into `Documents/python-projects`, the folder you made in class (if you don't have it: `mkdir python-projects` inside `Documents`). Use `git clone <address>`.
 3. **Open it in VS Code** (**File → Open Folder…** → `my-private-repo`) and open its terminal (**Terminal → New Terminal**). **Turn it into a uv project** with `uv init` (don't forget `--no-package`).
 4. **Add the two libraries** `rich` and `cowsay` with `uv add`.
 5. **Delete `main.py`** (right-click it in VS Code's file list → **Delete**) and create the three files from the map (**File → New File…**, type the name exactly), each with a `main()` function:
 
 | File | What it does | Look back at |
 |---|---|---|
-| `1_questions.py` | Asks your name and favourite food, then prints `Ana loves pizza!` | [slide 32](https://the-ai-learning-hub.github.io/00-environment-setup/#32) |
-| `2_rich_welcome.py` | Asks your name and shows a colourful welcome inside a `rich` Panel | [slides 33–34](https://the-ai-learning-hub.github.io/00-environment-setup/#33) |
-| `3_talking_cow.py` | Asks your name and makes a cow say hello with `cowsay` | [slide 35](https://the-ai-learning-hub.github.io/00-environment-setup/#35) |
+| `1_questions.py` | Asks your name and favourite food, then prints `Ana loves pizza!` | [slide 46](https://the-ai-learning-hub.github.io/00-environment-setup/#46) |
+| `2_rich_welcome.py` | Asks your name and shows a colourful welcome inside a `rich` Panel | [slides 48–49](https://the-ai-learning-hub.github.io/00-environment-setup/#48) |
+| `3_talking_cow.py` | Asks your name and makes a cow say hello with `cowsay` | [slide 55](https://the-ai-learning-hub.github.io/00-environment-setup/#55) |
 
 6. **Run each one** with `uv run <file.py>` until all three work.
 7. **Save and send it to GitHub** with the commit message `Add my three first programs` (`git status` → `git add .` → `git commit -m "…"` → `git push`).
